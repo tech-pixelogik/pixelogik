@@ -1,0 +1,78 @@
+.page { --blue: #23637e; color: #111; background: white; font-family: var(--font-dm-sans), sans-serif; }
+.page h1, .page h2, .page h3 { font-family: var(--font-schibsted-grotesk), sans-serif; letter-spacing: -.045em; font-weight: 500; }
+.page a:focus-visible { outline: 2px solid #76c9ed; outline-offset: 6px; }
+.hero { height: 100dvh; min-height: 560px; position: relative; background: #111; color: white; overflow: hidden; }
+.heroImage { object-fit: cover; object-position: center 55%; z-index: 0; }
+.heroShade { position: absolute; inset: 0; background: linear-gradient(180deg, #0006, transparent 40%, #0009); z-index: 1; pointer-events: none; }
+.heroContent { position: absolute; bottom: 12%; left: 4.5%; right: 4.5%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; z-index: 10; }
+.hero h1 { font-size: clamp(40px, 6vw, 100px); line-height: .98; }
+.explore { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; white-space: nowrap; border: 1px solid #ffffff30; border-radius: 8px; background: #ffffff16; backdrop-filter: blur(12px); padding: 15px 22px; margin-bottom: 24px; }
+.intro { background: #000; color: white; padding: 100px 4.5% 130px; scroll-margin-top: 90px; }
+.introFrame { position: relative; display: grid; grid-template-columns: 1fr .9fr; gap: 11%; align-items: center; padding: 100px 4%; min-height: 500px; }
+.corner { position: absolute; width: 54px; height: 54px; border-color: #ffffff4a; border-style: solid; border-width: 0; }
+.corner:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.corner:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.corner:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.corner:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.intro h2 { font-size: clamp(28px, 2.75vw, 44px); line-height: 1.08; margin-bottom: 80px; }
+.intro h2 span { display: inline-block; background: linear-gradient(to right, #2b6d8c, #94c3d7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }
+.sectionHeading h2 span { display: block; background: linear-gradient(to right, #2b6d8c, #94c3d7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; margin-top: 4px; }
+.introCopy { color: #a5a5a5; font-size: 16px; line-height: 1.4; }
+.introCopy p + p { margin-top: 12px; }
+.projectLink { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid #ffffff80; border-radius: 10px; padding: 13px 21px; font-size: 14px; color: white; transition: background .2s; }
+.projectLink:hover { background: #ffffff20; }
+.services { padding: 30px 4.5% 20px; }
+.sectionHeading { display: grid; grid-template-columns: 1fr .9fr; gap: 11%; align-items: start; margin-bottom: 110px; }
+.sectionHeading h2 { font-size: clamp(28px, 2.8vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 500; margin-top: 0; }
+.sectionHeading p,
+.sectionHeadingDescription { color: #777; font-size: 21px; line-height: 1.25; letter-spacing: -.025em; margin-top: 0; }
+.sectionHeading p + p,
+.sectionHeadingDescription p + p { margin-top: 20px; }
+.sectionHeadingDescription :global(.scroll-reveal-line) { line-height: inherit; }
+.featured { background: #111; color: white; padding: 110px 4.5% 130px; }
+.featured .sectionHeading { margin-bottom: 100px; }
+.featured .sectionHeading p { color: #b0b0b0; }
+.galleryItem { position: relative; overflow: hidden; min-width: 0; min-height: 220px; width: 100%; }
+.galleryItem img { object-fit: cover; transition: transform .5s; }
+.galleryItem:hover img { transform: scale(1.035); }
+.galleryItem figcaption { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; background: #23637edb; padding: 22px; font-size: 18px; z-index: 10; }
+.galleryItem small { display: block; font-size: 10px; margin-top: 7px; letter-spacing: .05em; }
+.featuredCta { display: flex; justify-content: center; margin-top: 90px; }
+@media (min-width: 1700px) { .services, .featured { padding-left: max(4.5%, calc((100vw - 1600px)/2)); padding-right: max(4.5%, calc((100vw - 1600px)/2)); } }
+@media (max-width: 1080px) {
+  .intro { padding-top: 60px; padding-bottom: 70px; }
+  .introFrame { gap: 6%; padding: 48px 4%; min-height: 380px; }
+  .intro h2 { font-size: clamp(26px, 3.2vw, 36px); margin-bottom: 32px; }
+  .introCopy { font-size: 15px; line-height: 1.45; }
+  .services { padding-top: 50px; padding-bottom: 20px; }
+  .sectionHeading { gap: 6%; margin-bottom: 50px; }
+  .sectionHeading h2 { font-size: clamp(24px, 2.8vw, 32px); }
+  .sectionHeading p,
+  .sectionHeadingDescription { font-size: 16.5px; line-height: 1.35; }
+  .featured { padding-top: 60px; padding-bottom: 70px; }
+  .gallery { gap: 12px; }
+  .featuredCta { margin-top: 50px; }
+}
+@media (max-width: 700px) {
+  .hero { height: 100dvh; min-height: 520px; }
+  .heroContent { left: 5%; right: 5%; bottom: 10%; display: block; }
+  .hero h1 { font-size: clamp(28px, 8vw, 42px); line-height: 1.05; }
+  .explore { margin-top: 20px; margin-bottom: 0; padding: 10px 15px; font-size: 12px; }
+  .intro { padding: 50px 5% 60px; }
+  .introFrame { grid-template-columns: 1fr; gap: 32px; padding: 32px 18px; min-height: 0; }
+  .intro h2 { font-size: clamp(24px, 5.5vw, 28px); margin-bottom: 24px; line-height: 1.15; }
+  .introCopy { font-size: 15px; line-height: 1.6; }
+  .corner { width: 24px; height: 24px; }
+  .services { padding: 48px 5% 10px; }
+  .sectionHeading { grid-template-columns: 1fr; gap: 18px; margin-bottom: 35px; }
+  .sectionHeading h2 { font-size: clamp(24px, 5.5vw, 26px); line-height: 1.2; letter-spacing: -0.02em; }
+  .sectionHeading p,
+  .sectionHeadingDescription { font-size: 14.5px; line-height: 1.55; }
+  .featured { padding: 50px 5%; }
+  .featured .sectionHeading { margin-bottom: 40px; }
+  .galleryItem { min-height: 240px; width: 100%; aspect-ratio: 4 / 3; }
+  .galleryItem figcaption { padding: 12px; font-size: 14px; }
+  .galleryItem figcaption svg { display: none; }
+  .featuredCta { margin-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .galleryItem img, .projectLink { transition: none; } }

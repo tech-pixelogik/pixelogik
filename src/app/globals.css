@@ -1,0 +1,630 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    width: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Stop any element that pokes out past the right edge from making iOS/iPadOS Safari
+     zoom the page out (which then sticks after rotating to landscape). `clip` does not
+     create a scroll container, so sticky/pinned sections keep working. */
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  @supports (overflow: clip) {
+    html,
+    body {
+      overflow-x: clip;
+    }
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply text-slate-900 bg-white font-sans;
+    font-family: var(--font-schibsted-grotesk), sans-serif;
+  }
+
+  @media (max-width: 639px) {
+    body > main p:not([class*="card"]):not([class*="text-"]):not([style*="color"]),
+    .description-text {
+      font-size: 15px;
+      line-height: 1.55;
+      font-weight: 400;
+      font-family: var(--font-schibsted-grotesk), sans-serif;
+    }
+  }
+
+  /* All iPad models (iPad Mini, iPad Air, iPad Pro 11" & 12.9") in both Vertical & Horizontal */
+  @media (min-width: 700px) and (max-width: 1370px) {
+    body {
+      line-height: 1.6;
+    }
+
+    body > main p:not([class*="card"]):not([style*="color"]),
+    .description-text {
+      line-height: 1.62;
+    }
+  }
+}
+
+.pixelify-sans {
+  font-family: "Pixelify Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.chakra-petch {
+  font-family: var(--font-chakra-petch), sans-serif;
+  font-weight: 500;
+}
+
+.font-stack-sans {
+  font-family: "Stack Sans Text", sans-serif;
+}
+
+@keyframes slide-left-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-slide-x {
+  animation: slide-left-right 6s linear infinite;
+}
+
+@keyframes marquee-vertical {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-marquee-vertical-fast {
+  animation: marquee-vertical 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-vertical-slow {
+  animation: marquee-vertical 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-vertical-slower {
+  animation: marquee-vertical 44s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-vertical-video {
+  animation: marquee-vertical 35s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-vertical-high-end {
+  animation: marquee-vertical 20s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-vertical-all {
+  animation: marquee-vertical 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-vertical-grid {
+  animation: marquee-vertical 50s linear infinite;
+  will-change: transform;
+}
+
+@keyframes text-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: -200% 50%; }
+}
+
+.animate-text-shimmer {
+  background-size: 200% auto;
+  animation: text-shimmer 3s linear infinite;
+}
+
+@keyframes marquee-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 22s linear infinite;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.logo-marquee {
+  animation-duration: var(--marquee-duration, 30s);
+}
+
+/* iOS Safari: keep the moving track on its own GPU layer and the images flat inside it. */
+.logo-marquee-track {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  contain: layout paint;
+}
+.logo-marquee-slot img {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-touch-callout: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .logo-marquee {
+    animation-duration: var(--marquee-duration-touch, 15s);
+  }
+}
+
+@keyframes marquee-scrubber {
+  0% { left: 0%; }
+  100% { left: 100%; }
+}
+
+.animate-marquee-scrubber {
+  animation: marquee-scrubber 22s linear infinite;
+  will-change: left;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 22s linear infinite;
+  will-change: transform;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Tablet Horizontal (Landscape) View (1025px - 1279px) */
+@media (min-width: 1025px) and (max-width: 1279px) and (orientation: landscape) {
+  .services-process-section {
+    height: 560px !important;
+    min-height: 560px !important;
+    max-height: 560px !important;
+    padding-top: 64px !important;
+    padding-bottom: 20px !important;
+  }
+
+  .services-process-cards-container {
+    bottom: 16% !important;
+    width: 320px !important;
+    height: 320px !important;
+  }
+}
+
+/* ==========================================================================
+   iPad Responsive Typography: All iPad Models (iPad Mini, iPad Air, iPad Pro)
+   Both Vertical (Portrait: 744px-1024px) & Horizontal (Landscape: 1024px-1370px)
+   ========================================================================== */
+@media (min-width: 700px) and (max-width: 1370px),
+       (min-width: 740px) and (max-width: 1024px) and (orientation: portrait),
+       (min-width: 1024px) and (max-width: 1370px) and (orientation: landscape) {
+  body {
+    line-height: 1.6;
+  }
+
+  /* Body narrative, paragraphs, and description text on all iPads */
+  body > main p:not([class*="card"]):not([style*="color"]),
+  .description-text,
+  [class*="description-text"],
+  [class*="descriptionText"] {
+    line-height: 1.62;
+  }
+
+  /* Ensure narrative paragraphs and reading blocks have comfortable breathing room */
+  main p:not([class*="truncate"]):not([class*="line-clamp"]):not([class*="leading-none"]):not([class*="card"]):not([class*="badge"]),
+  article p,
+  section p:not([class*="truncate"]):not([class*="line-clamp"]):not([class*="leading-none"]):not([class*="card"]) {
+    line-height: 1.62;
+  }
+
+  /* Scroll-reveal and cinematic reading lines on iPad */
+  .scroll-reveal-line,
+  .reveal-word,
+  .reveal-letter {
+    line-height: 1.62 !important;
+  }
+
+  /* Headings: slight line-height boost to prevent multi-line collision on iPad */
+  h1:not([style*="line-height"]),
+  .h1 {
+    line-height: 1.18;
+  }
+
+  h2:not([style*="line-height"]),
+  .h2 {
+    line-height: 1.24;
+  }
+
+  h3:not([style*="line-height"]),
+  .h3 {
+    line-height: 1.28;
+  }
+
+  /* Editorial, project stories, and services card copy */
+  .cardCopy > p,
+  .storyGrid p,
+  .editorialRow p,
+  .editorialRow ul,
+  .overviewText,
+  .overviewText p,
+  .question p,
+  .question .richText,
+  .question .richText p {
+    line-height: 1.62 !important;
+  }
+}
+
+
+
+
+
+/* ==========================================================================
+   Homepage Statistics: iPad Pro 13-inch & 12.9-inch Vertical (Portrait) View Only
+   Add spacing between the Call-to-Action button and the bottom stats section.
+   Strictly scoped to avoid affecting any other screen sizes or other pages.
+   ========================================================================== */
+@media only screen and (min-width: 1000px) and (max-width: 1279px) and (orientation: portrait),
+       only screen and (min-width: 1020px) and (max-width: 1040px) and (min-height: 1100px) {
+  .homepage-stats-cta {
+    margin-bottom: 28px !important;
+  }
+}
+
+/* ==========================================================================
+   Homepage Specialty Section: iPad Pro 13-inch & 12.9-inch Vertical (Portrait) View Only
+   Increase section height to give floating parallax images ample vertical room.
+   Strictly scoped to avoid affecting any other screen sizes or devices.
+   ========================================================================== */
+@media only screen and (min-width: 1000px) and (max-width: 1279px) and (orientation: portrait),
+       only screen and (min-width: 1020px) and (max-width: 1040px) and (min-height: 1100px) {
+  .homepage-specialty-section {
+    height: 800px !important;
+    min-height: 800px !important;
+  }
+}
+
+/* ==========================================================================
+   Homepage Stories & Projects: iPad Pro 13-inch & 12.9-inch Vertical (Portrait) View Only
+   Show only two cards in a row.
+   Strictly scoped to avoid affecting any other screen sizes or devices.
+   ========================================================================== */
+@media only screen and (min-width: 1000px) and (max-width: 1279px) and (orientation: portrait),
+       only screen and (min-width: 1020px) and (max-width: 1040px) and (min-height: 1100px) {
+  .homepage-stories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .homepage-stories-grid > :nth-child(n+3) {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   About & Services Hero Sequences: iPad Pro 13-inch & 12.9-inch Vertical View Only
+   Place video on top side and text content on bottom side.
+   Match left and right spacing to the top navigation bar (50px padding).
+   Strictly scoped to avoid affecting any other screen sizes or devices.
+   ========================================================================== */
+@media only screen and (min-width: 1000px) and (max-width: 1279px) and (orientation: portrait),
+       only screen and (min-width: 1020px) and (max-width: 1040px) and (min-height: 1100px) {
+  .about-hero-inner-content,
+  .services-hero-inner-content {
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 28px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .about-hero-video-placeholder,
+  .services-hero-video-placeholder {
+    order: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    margin: 0 !important;
+  }
+
+  .about-hero-text-column,
+  .services-hero-text-column {
+    order: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    flex: none !important;
+  }
+}
+
+/* ==========================================================================
+   About "Our Story" Timeline: iPad Pro 13-inch & 12.9-inch Vertical View Only
+   Push the title/description up and the year timeline down (section is centered).
+   Strictly scoped to avoid affecting any other screen sizes or devices.
+   ========================================================================== */
+@media only screen and (min-width: 1000px) and (max-width: 1279px) and (orientation: portrait),
+       only screen and (min-width: 1020px) and (max-width: 1040px) and (min-height: 1100px) {
+  section .about-story-header {
+    margin-bottom: 140px !important;
+  }
+}
+
+/* ==========================================================================
+   Services Process Section ("From Concept to Final Delivery"):
+   iPad Pro 13-inch & 12.9-inch Vertical (Portrait) View Only
+   Apply continuous marquee loop (mobile view) instead of desktop scroll dial.
+   Strictly scoped to avoid affecting any other screen sizes or horizontal views.
+   ========================================================================== */
+@media only screen and (min-width: 1000px) and (max-width: 1279px) and (orientation: portrait),
+       only screen and (min-width: 1020px) and (max-width: 1040px) and (min-height: 1025px),
+       only screen and (min-width: 1020px) and (max-width: 1040px) and (orientation: portrait) {
+  .services-process-section {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    padding-top: 100px !important;
+    padding-bottom: 48px !important;
+  }
+
+  .services-process-mobile-view {
+    display: block !important;
+    margin-top: 2rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  .services-process-desktop-view {
+    display: none !important;
+  }
+
+  .services-process-mobile-scrubber {
+    display: block !important;
+  }
+
+  .services-process-desktop-scrubber {
+    display: none !important;
+  }
+
+  .pin-spacer:has(.services-process-section) {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+}
+
+
+/* ==========================================================================
+   Homepage Hero Intro Text & Media Rectangles:
+   13-inch Screen Horizontal (Landscape) View Only (iPad Pro 13" / 12.9" at 1366x1024 / 1376x1032)
+   Slightly increase the size of the headline, video rectangle, image rectangle,
+   and narrative text strictly in this 13-inch horizontal view.
+   Strictly scoped to avoid affecting other screen sizes, vertical views, or other pages.
+   ========================================================================== */
+@media only screen and (min-width: 1280px) and (max-width: 1380px) and (orientation: landscape) {
+  .hero-intro-central-content {
+    max-width: 1200px !important;
+  }
+
+  .hero-intro-headline {
+    font-size: 62px !important;
+    line-height: 1.1 !important;
+  }
+
+  .hero-video-target-pill,
+  .hero-media-pill {
+    width: 158px !important;
+    height: 78px !important;
+    border-radius: 12px !important;
+    margin-left: 0.95rem !important;
+    margin-right: 0.95rem !important;
+  }
+
+  .hero-intro-desc {
+    font-size: 25px !important;
+    max-width: 920px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+/* ==========================================================================
+   Homepage Hero Intro Text & Media Rectangles:
+   iPad Mini Horizontal (Landscape) View Only (1133x744 / 1024x768)
+   Reduce the size of the headline, video rectangle, image rectangle,
+   and narrative text strictly in this iPad Mini horizontal view.
+   Strictly scoped to avoid affecting other screen sizes, vertical views, or other pages.
+   ========================================================================== */
+@media only screen and (min-width: 1000px) and (max-width: 1180px) and (orientation: landscape),
+       only screen and (min-width: 740px) and (max-width: 1180px) and (max-height: 800px) and (orientation: landscape) {
+  .hero-intro-central-content {
+    max-width: 860px !important;
+  }
+
+  .hero-intro-headline {
+    font-size: 38px !important;
+    line-height: 1.15 !important;
+    gap: 8px !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .hero-video-target-pill,
+  .hero-media-pill {
+    width: 96px !important;
+    height: 48px !important;
+    border-radius: 8px !important;
+    margin-left: 0.5rem !important;
+    margin-right: 0.5rem !important;
+  }
+
+  .hero-intro-desc {
+    font-size: 15px !important;
+    max-width: 680px !important;
+    line-height: 1.45 !important;
+    margin-top: 0.75rem !important;
+  }
+
+  /* Services Process Section card titles above cards */
+  .services-process-card-title {
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+
+  .services-process-card-id {
+    font-size: 17px !important;
+  }
+}
+
+
+/* ==========================================================================
+   Services Process Section ("From Concept to Final Delivery"):
+   13-inch Screen Horizontal (Landscape) View Only (iPad Pro 13" / 12.9" at 1366x1024 / 1376x1032)
+   Slightly increase the size of the cards, section title, and description text.
+   Strictly scoped to avoid affecting other screen sizes, vertical views, or other pages.
+   ========================================================================== */
+@media only screen and (min-width: 1280px) and (max-width: 1380px) and (orientation: landscape) {
+  .services-process-section {
+    height: 100vh !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    padding-top: 100px !important;
+    padding-bottom: 36px !important;
+  }
+
+  .services-process-heading {
+    font-size: 68px !important;
+    line-height: 1.05 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .services-process-subtitle {
+    font-size: 21px !important;
+    line-height: 1.6 !important;
+    max-width: 560px !important;
+  }
+
+  .services-process-cards-container {
+    bottom: 14% !important;
+    width: 490px !important;
+    height: 490px !important;
+  }
+
+  .services-process-card-title {
+    font-size: 30px !important;
+  }
+
+  .services-process-card-id {
+    font-size: 25px !important;
+  }
+
+  .services-process-card-desc {
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+  }
+}
+
+
+/* Custom Sleek Dark Dropdown Scrollbar */
+.custom-dropdown-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+.custom-dropdown-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-dropdown-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-dropdown-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+.custom-dropdown-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* ─────────────────────────────────────────────────────────────
+    RICH TEXT FORMATTING FIDELITY
+    Ensures that bullet pointers (<ul>/<li>), numbered lists,
+    tabs (&emsp;), blockquotes, and line breaks from the editor
+    render faithfully across all components without CSS reset bugs.
+───────────────────────────────────────────────────────────── */
+.rich-text-content,
+[data-rich-text] {
+  word-break: break-word;
+}
+
+.rich-text-content ul,
+[data-rich-text] ul,
+.text-line ul,
+h1 ul, h2 ul, h3 ul, h4 ul, h5 ul, h6 ul {
+  list-style-type: disc !important;
+  margin: 0.35rem 0 0.35rem 1.4rem !important;
+  padding-left: 0.25rem !important;
+}
+
+.rich-text-content ol,
+[data-rich-text] ol,
+.text-line ol,
+h1 ol, h2 ol, h3 ol, h4 ol, h5 ol, h6 ol {
+  list-style-type: decimal !important;
+  margin: 0.35rem 0 0.35rem 1.4rem !important;
+  padding-left: 0.25rem !important;
+}
+
+.rich-text-content li,
+[data-rich-text] li,
+.text-line li,
+h1 li, h2 li, h3 li, h4 li, h5 li, h6 li {
+  display: list-item !important;
+  list-style: inherit !important;
+  margin-top: 0.2rem !important;
+  margin-bottom: 0.2rem !important;
+}
+
+.rich-text-content blockquote,
+[data-rich-text] blockquote,
+.text-line blockquote {
+  margin-left: 1.25rem !important;
+  padding-left: 0.75rem !important;
+  border-left: 2px solid currentColor !important;
+  opacity: 0.88;
+}

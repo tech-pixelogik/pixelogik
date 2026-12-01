@@ -1,0 +1,227 @@
+.page { --blue: #205e78; background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.container { width: 100%; margin-inline: auto; padding-inline: 50px; }
+@media (max-width: 767px) {
+  .container { padding-inline: 32px; }
+}
+@media (max-width: 639px) {
+  .container { padding-inline: 20px; }
+}
+.header { height: 88px; background: #000; color: #fff; }
+.headerInner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.navigation { display: flex; align-items: center; gap: 34px; font-size: 12px; text-transform: uppercase; }
+.navigation a { display: flex; align-items: center; gap: 9px; }
+.navigation a:hover { color: #a8cfdf; }
+.contactSquare { width: 6px; height: 6px; border: 1px solid currentColor; }
+.menuToggle { display: none; }
+.intro { min-height: 460px; position: relative; text-align: center; padding: 180px 24px 50px; overflow: hidden; }
+.intro h1 { position: relative; font-size: 64px; line-height: 1.15; letter-spacing: -3.2px; font-weight: 600; margin: 0 0 24px; font-family: var(--font-schibsted-grotesk), sans-serif; }
+.intro h1 span { background: linear-gradient(105deg, #205e78 15%, #102e3a 85%); background-clip: text; color: transparent; }
+.intro p { position: relative; font-size: 18px; line-height: 1.5; margin: 0; color: #333; max-width: 800px; margin-inline: auto; font-family: var(--font-dm-sans), sans-serif; }
+.pixels { position: absolute; width: 280px; height: 280px; top: 110px; fill: #EEF2F5; opacity: 0.9; pointer-events: none; z-index: 0; }
+.pixelsLeft { left: 0; }
+.pixelsRight { right: 0; }
+.card { position: relative; display: block; width: 100%; aspect-ratio: 634 / 434; border: 1px solid #a0a0a0; padding: 0; border-radius: 11px; overflow: hidden; text-align: left; color: #fff; background: #171717; cursor: pointer; }
+.featured { aspect-ratio: 1312 / 514; }
+.cardImage { object-fit: cover; transition: transform .5s ease; }
+.card:hover .cardImage { transform: scale(1.025); }
+.overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 3%) 15%, rgb(0 0 0 / 25%) 38%, rgb(0 0 0 / 62%) 70%, rgb(0 0 0 / 82%) 100%); }
+.latestBadge { position: absolute; right: 0; top: 0; height: 59px; min-width: 267px; display: flex; align-items: center; justify-content: center; gap: 7px; padding-inline: 26px; border-radius: 0 0 0 10px; background: var(--blue); font-size: 23px; }
+.latestBadge svg { margin-right: 10px; }
+.latestBadge strong { font-weight: 600; }
+.cardContent { position: absolute; left: 0; bottom: 0; width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.category { border: 1px solid rgb(255 255 255 / 70%); border-radius: 20px; margin: 0 20px 14px; padding: 3px 10px; font-size: 16px; line-height: 1.15; }
+.cardTitle { display: block; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; text-shadow: 0 1px 12px rgb(0 0 0 / 45%); max-width: min(520px, calc(100% - 40px)); margin: 0 20px 29px; font-size: 23px; font-weight: 400; letter-spacing: -.6px; line-height: 1.2; }
+.cardTitle *, .featured .cardTitle * { margin: 0; padding: 0; line-height: inherit !important; font-size: inherit !important; letter-spacing: inherit; }
+.cardBottom { width: 100%; border-top: 1px solid rgb(255 255 255 / 28%); display: flex; align-items: center; justify-content: space-between; padding: 24px 20px; font-size: 16px; color: #e4e4e4; }
+.explore { display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; font-size: 15px; color: #ffffff; font-weight: 600; letter-spacing: -0.01em; transition: color 0.2s ease; }
+.explore svg { width: 18px; height: 18px; transition: transform 0.2s ease; flex-shrink: 0; }
+.card:hover .explore { color: #ffffff; }
+.card:hover .explore svg { transform: translate(2px, -2px); }
+.featured .category { margin: 0 26px 26px; padding: 5px 14px; font-size: 18px; }
+.featured .cardTitle { max-width: min(760px, calc(100% - 52px)); margin: 0 26px 34px; font-size: 29px; line-height: 1.24; }
+.featured .cardBottom { padding: 29px 26px; font-size: 18px; }
+.featured .explore { font-size: 18px; }
+.storiesSection {
+  padding-top: 120px;
+  padding-bottom: 100px;
+}
+.sectionHeading {
+  text-align: center;
+  margin-bottom: 70px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sectionHeading h2 {
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -1.3px;
+  margin: 0 0 20px;
+  text-align: center;
+}
+.sectionHeading strong {
+  font-weight: 600;
+}
+.sectionHeading p {
+  font-size: 18px;
+  line-height: 1.35;
+  margin: 0 auto;
+  max-width: 800px;
+  text-align: center;
+}
+.storyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+.pagination { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 48px 0 64px; }
+.pagination button, .pagination > span { position: relative; width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; border: 1px solid #737373; border-radius: 6px; font-size: 15px; line-height: 1; transition: all 0.2s ease; background: transparent; color: #111; cursor: pointer; }
+.pagination button.navButton { border: 0; width: 28px; background: transparent; color: #111; }
+.pagination button.navButton:hover:not(:disabled) { background: transparent; color: #205e78; }
+.pagination svg { width: 14px; height: 14px; }
+.pagination button.arrowButton svg { width: 20px; height: 20px; }
+.pagination .currentPage { border-color: transparent; background: linear-gradient(145deg, #1e5a78 0%, #0d2735 45%, #000000 100%); color: #ffffff; font-weight: 700; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+.pagination .ellipsis { cursor: default; user-select: none; border: 1px solid #737373; color: #555; background: transparent; }
+.pagination .dots { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 0 4px; }
+.pagination button.dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: #D1DFE7; box-shadow: none; transition: all 0.3s ease; }
+.pagination button.dot:hover { background: #8CAEBE; }
+.pagination button.dot.dotActive { width: 40px; background: #1D5172; }
+.pagination button.arrowButton { width: 40px; height: 40px; border: 0; border-radius: 0; background: transparent; color: #1D5172; padding: 0; }
+.pagination button.arrowButton:hover:not(:disabled) { background: transparent; color: #0d3248; }
+.pagination button:disabled { opacity: 0.25; cursor: not-allowed; pointer-events: none; }
+.pagination button.pageButton:hover:not(.currentPage):not(:disabled) { border-color: #267b9b; color: #205e78; background: transparent; }
+.contact { background: #111; color: #fff; padding: 80px 0; scroll-margin-top: 25px; }
+.contactInner { display: grid; grid-template-columns: 550fr 696fr; gap: 62px; }
+.contact h2 { font-size: 36px; font-weight: 600; letter-spacing: -1.5px; line-height: 1.2; margin: 5px 0 28px; }
+.contact h2 span { color: #43809a; }
+.contact p { color: #aaa; font-size: 21px; line-height: 1.35; margin: 0 0 34px; }
+.form { display: flex; flex-direction: column; }
+.form input, .form select { width: 100%; height: 80px; border: 0; border-bottom: 1px solid #4b4b4b; background: transparent; color: #ddd; font-size: 20px; border-radius: 0; padding: 0; }
+.form input::placeholder { color: #939393; }
+.form input:focus, .form select:focus { outline: 0; border-color: #7ab4cc; }
+.form select { appearance: none; padding-right: 36px; }
+.form option { color: #fff; background: #111; }
+.selectWrap { position: relative; }
+.selectWrap svg { position: absolute; right: 18px; top: 27px; pointer-events: none; color: #aaa; }
+.form > button { display: inline-flex; align-items: center; justify-content: center; gap: 24px; align-self: flex-start; background: #fff; color: #286380; padding: 14px 28px; border: 1px solid #d1d1d1; border-radius: 12px; font-size: 18px; margin-top: 52px; min-height: 53px; }
+.form > button:hover { background: #e7f2f7; }
+.contactStatus { font-size: 14px; color: #b7d5e3; }
+.contactStatus:not(:empty) { margin-top: 15px; }
+.footer { padding: 80px 0 30px; }
+.footerColumns { display: grid; grid-template-columns: .8fr 1.3fr 1.75fr .75fr 1.55fr 1.05fr; gap: 35px; min-height: 315px; }
+.footer h3 { color: #42728a; font-size: 17px; font-weight: 600; margin: 0 0 27px; }
+.footer ul { list-style: none; margin: 0; padding: 0; }
+.footer li, .footer address { font-size: 16px; line-height: 1.45; font-style: normal; }
+.footer a:hover { color: #42728a; }
+.footerBottom { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; border-top: 1px solid #d3d3d3; }
+.footerBottom p { font-size: 16px; margin: 0; }
+.socials { display: flex; align-items: center; gap: 30px; }
+.socials a { width: 21px; height: 21px; color: #42728a; }
+.socials svg { width: 100%; height: 100%; fill: currentColor; stroke: currentColor; stroke-width: 1.5; }
+.socials a:first-child circle, .socials a:nth-child(2) path, .socials a:nth-child(3) path { stroke: #fff; fill: none; }
+.wordmark { width: 100%; display: block; color: var(--blue); margin-top: 88px; font-size: clamp(40px, 15.5vw, 238px); line-height: .85; letter-spacing: .09em; white-space: nowrap; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.page a:focus-visible, .page button:focus-visible { outline: 3px solid #57a8cb; outline-offset: 5px; }
+@media (max-width: 1080px) {
+  .navigation { gap: 20px; font-size: 10px; }
+  .intro { min-height: 280px; padding: 120px 20px 32px; }
+  .intro h1 { font-size: 44px; letter-spacing: -1.8px; margin-bottom: 14px; }
+  .pixels { width: 140px; height: 140px; top: 75px; }
+  .intro p { font-size: 15px; max-width: 640px; line-height: 1.62; }
+  
+  /* Featured Card on iPad Mini & Tablets */
+  .featured { aspect-ratio: 2.2 / 1; min-height: 320px; max-height: 420px; }
+  .latestBadge { min-width: 180px; height: 42px; font-size: 15px; padding-inline: 16px; gap: 6px; }
+  .latestBadge svg { width: 18px; height: 18px; margin-right: 6px; }
+  .featured .category { margin: 0 24px 14px; font-size: 13px; padding: 3px 10px; }
+  .featured .cardTitle { font-size: 24px; max-width: calc(100% - 48px); margin: 0 24px 22px; line-height: 1.28; }
+  .featured .cardBottom { padding: 18px 24px; font-size: 14px; }
+  .featured .explore { font-size: 13px; }
+  .featured .explore svg { width: 16px; height: 16px; }
+
+  /* Projects Stories Section */
+  .storiesSection { padding-top: 56px; padding-bottom: 56px; }
+  .sectionHeading { margin-bottom: 36px; }
+  .sectionHeading h2 { font-size: 32px; letter-spacing: -1px; margin-bottom: 12px; }
+  .sectionHeading p { font-size: 15px; max-width: 600px; line-height: 1.6; }
+
+  /* 2x2 Grid Cards on iPad Mini & Tablets */
+  .storyGrid { gap: 22px; }
+  .card { aspect-ratio: 1.36; min-height: 260px; }
+  .category { margin: 0 18px 10px; font-size: 11.5px; padding: 2px 8px; }
+  .cardTitle { font-size: 18px; max-width: calc(100% - 36px); margin: 0 18px 16px; line-height: 1.28; }
+  .cardBottom { font-size: 13px; padding: 18px 18px; }
+  .explore { font-size: 12px; gap: 5px; }
+  .explore svg { width: 14px; height: 14px; }
+
+  /* Pagination */
+  .pagination { padding: 32px 0 40px; gap: 8px; }
+  .pagination button, .pagination > span { width: 30px; height: 32px; font-size: 13.5px; }
+  .pagination button.dot { width: 8px; height: 8px; }
+  .pagination button.dot.dotActive { width: 32px; }
+
+  .contactInner { gap: 36px; }
+  .contact h2 { font-size: 28px; }
+  .contact p { font-size: 16px; line-height: 1.6; }
+  .footerColumns { gap: 20px; grid-template-columns: repeat(3, 1fr); padding-bottom: 50px; }
+}
+@media (max-width: 640px) {
+  .header { height: 72px; position: relative; z-index: 20; }
+  .header img { width: 130px; height: auto; }
+  .menuToggle { display: block; padding: 8px; }
+  .navigation { display: none; position: absolute; top: 72px; left: 0; right: 0; background: #000; padding: 24px; font-size: 13px; }
+  .navigationOpen { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .intro { min-height: auto; height: auto; padding: 125px 16px 36px; }
+  .intro h1 { font-size: clamp(30px, 8vw, 42px); letter-spacing: -1.2px; line-height: 1.15; margin-bottom: 14px; }
+  .intro p { font-size: 14px; max-width: 390px; margin-inline: auto; line-height: 1.55; }
+  .desktopBreak { display: none; }
+  .pixels { width: 72px; height: 72px; top: 76px; opacity: .85; }
+  .card, .featured { aspect-ratio: 1.35; border-radius: 9px; }
+  .featured { aspect-ratio: 1.15; }
+  .latestBadge { min-width: 150px; height: 38px; font-size: 14px; padding-inline: 14px; gap: 4px; }
+  .latestBadge svg { width: 15px; height: 15px; margin-right: 4px; }
+  .category, .featured .category { margin: 0 16px 10px; font-size: 11px; padding: 2px 8px; }
+  .cardTitle, .featured .cardTitle { font-size: 18px; max-width: calc(100% - 32px); margin: 0 16px 16px; line-height: 1.25; }
+  .cardBottom, .featured .cardBottom { padding: 18px 16px; font-size: 12px; }
+  .featured .explore svg, .explore svg { width: 14px; height: 14px; }
+  .storiesSection { padding-top: 64px; padding-bottom: 60px; }
+  .sectionHeading { margin-bottom: 32px; }
+  .sectionHeading h2 { font-size: 26px; letter-spacing: -.8px; margin-bottom: 12px; }
+  .sectionHeading p { font-size: 14px; line-height: 1.5; }
+  .storyGrid { grid-template-columns: 1fr; gap: 20px; }
+  .pagination { gap: 6px; padding: 42px 0 24px; }
+  .pagination button, .pagination > span { width: 30px; height: 32px; font-size: 13px; border-radius: 5px; }
+  .pagination button.navButton { width: 20px; }
+  .pagination button.navButton.arrowButton { width: 36px; height: 36px; }
+  .pagination button.dot { width: 8px; height: 8px; }
+  .pagination button.dot.dotActive { width: 32px; }
+  .contact { padding: 55px 0; }
+  .contactInner { grid-template-columns: 1fr; gap: 50px; }
+  .contact h2 { font-size: 26px; line-height: 1.2; margin-bottom: 18px; }
+  .contact p { font-size: 15px; line-height: 1.55; margin-bottom: 20px; }
+  .form input, .form select { height: 66px; font-size: 16px; }
+  .selectWrap svg { top: 21px; }
+  .form > button { margin-top: 32px; font-size: 15px; min-height: 48px; padding: 12px 24px; }
+  .footer { padding: 50px 0 25px; }
+  .footerColumns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; padding-bottom: 40px; }
+  .footer h3 { font-size: 14px; margin-bottom: 16px; }
+  .footer li, .footer address { font-size: 12px; line-height: 1.6; }
+  .footerBottom { align-items: flex-start; flex-direction: column; gap: 25px; padding-block: 24px; }
+  .footerBottom p { font-size: 12px; }
+  .socials { gap: 24px; }
+  .wordmark { margin-top: 35px; font-size: clamp(40px, 15.5vw, 238px); letter-spacing: .075em; }
+}
+@media (prefers-reduced-motion: reduce) { .cardImage { transition: none; } }
+
+
+/* Zoomed-out browsers / very wide screens: add columns instead of stretching huge cards.
+   Viewport width grows as browser zoom drops. On a 125%-scaled Windows display, 100% zoom is
+   ~1536px, 80% is ~1920px and 67% is ~2290px. */
+@media (min-width: 1800px) { .storyGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 2400px) { .storyGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 3000px) { .storyGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 3700px) { .storyGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
